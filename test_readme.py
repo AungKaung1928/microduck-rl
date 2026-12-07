@@ -61,6 +61,13 @@ head = [line for line in SHORT.splitlines() if line.startswith("PPO balance-and-
 check("short README headline", len(head) == 1 and f"return {pm(L['return_mean'], L['seed_std_return'])} against the PD "
       f"baseline's {pm(PD['return_mean'], PD['seed_std_return'])} of 500" in head[0], head)
 
+print("PD drop-test baseline (runs/drop_groundcontact_hold.json, from drop_test.py --json)")
+dt = load("drop_groundcontact_hold.json")
+fall, settle = f"{dt['fell_at_s']:.2f} s", f"{dt['settled_at_s']:.2f} s"
+check("short README fall time", f"topples after {fall}." in SHORT, fall)
+check("DETAILS fall + settle times", f"it holds for {fall}, topples, and settles face-down at {settle}." in README
+      and f"It holds for **{fall}**, then topples, and settles face-down at {settle}." in README, (fall, settle))
+
 print("step 3, chunk 2 table")
 r = row("PPO v2, 50M steps (`runs/ppo_v2.pt`)")
 check("PPO 50M return", r[0] == pm(L["return_mean"], L["seed_std_return"]), r[0])

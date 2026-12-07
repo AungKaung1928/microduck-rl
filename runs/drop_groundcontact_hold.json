@@ -1,0 +1,9 @@
+{
+  "variant": "groundcontact",
+  "mode": "hold",
+  "keyframe": "STAND",
+  "seconds": 5.0,
+  "mujoco": "3.12.0",
+  "fell_at_s": 0.786,
+  "settled_at_s": 4.296
+}

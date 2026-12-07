@@ -19,6 +19,7 @@ Run:  python drop_test.py --mode hold
       python drop_test.py --mode limp --z0 0.25
 """
 import argparse
+import json
 import os
 
 import mujoco
@@ -54,6 +55,8 @@ def main():
     ap.add_argument("--seconds", type=float, default=3.0)
     ap.add_argument("--out", default=None)
     ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--json", default=None,
+                    help="write the fall and settle times here (docs cite runs/drop_groundcontact_hold.json)")
     a = ap.parse_args()
     out = a.out or f"out/drop_{a.variant}_{a.mode}.png"
 
@@ -138,6 +141,16 @@ def main():
     if a.mode == "hold" and not fell:
         sag = (t_h[0] - t_h[-1]) * 1000
         print(f"  sag under gravity while holding STAND: {sag:+.1f} mm")
+
+    if a.json:
+        with open(a.json, "w") as f:
+            json.dump({"variant": a.variant, "mode": a.mode, "keyframe": a.keyframe,
+                       "seconds": a.seconds, "mujoco": mujoco.__version__,
+                       "fell_at_s": None if fell_at is None else round(fell_at, 4),
+                       "settled_at_s": None if settled_at is None else round(settled_at, 4)},
+                      f, indent=2)
+            f.write("\n")
+        print(f"  wrote {a.json}")
 
     if frames:
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)

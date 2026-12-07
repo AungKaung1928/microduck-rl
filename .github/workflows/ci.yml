@@ -46,6 +46,8 @@ jobs:
       - run: python test_export.py
       - name: baseline, both rewards, 3 seeds
         run: python baseline.py --seeds 3 --out /tmp/b1.json && python baseline.py --seeds 3 --reward v2 --out /tmp/b2.json
+      - name: drop test reproduces the tracked fall and settle times
+        run: python drop_test.py --no-render --seconds 5 --json /tmp/drop.json && diff /tmp/drop.json runs/drop_groundcontact_hold.json
       - name: PPO smoke, 1024 env steps
         run: python ppo.py --total-steps 1024 --num-envs 2 --num-steps 64 --eval-every 0 --ckpt-every 0 --tag ci --out /tmp/ci --force
 
