@@ -7,6 +7,7 @@ A README edit or a rerun that changes a JSON without the other fails here.
 
 Run:  python test_readme.py
 """
+import ast
 import json
 import os
 import statistics
@@ -236,6 +237,25 @@ for name in ("eval_v2_groundcontact.json", "eval_v2_chunk1_groundcontact.json",
             if f"per_seed_{k}" in r:       # the chunk-1 eval has no per-seed upright
                 ok = ok and abs(statistics.stdev(r[f"per_seed_{k}"]) - r[f"seed_std_{k}"]) < 1e-12
         check(f"{name} {side} per-seed consistency", ok)
+
+print("short README 'How it works' env line vs env.py / common.py constants (read by ast: no mujoco import)")
+
+
+def consts(fname):
+    tree = ast.parse(open(os.path.join(HERE, fname), encoding="utf-8").read())
+    out = {a.targets[0].id: a.value.value for a in tree.body if isinstance(a, ast.Assign)
+           and isinstance(a.targets[0], ast.Name) and isinstance(a.value, ast.Constant)}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef) and node.name == "__init__":
+            args = node.args.args[-len(node.args.defaults):]
+            out.update({a.arg: d.value for a, d in zip(args, node.args.defaults) if isinstance(d, ast.Constant)})
+    return out
+
+
+E, C = consts("env.py"), consts("common.py")
+env_line = f"{E['OBS_DIM']}-dim observation (sensors the robot has), {C['N_ACT']}-dim position action, " \
+           f"{C['CONTROL_HZ']} Hz, {E['episode_steps']}-step episodes"
+check("short README env line", env_line in SHORT, env_line)
 
 print(f"\n{'FAILED: ' + ', '.join(FAILED) if FAILED else 'all passed'}")
 raise SystemExit(1 if FAILED else 0)
