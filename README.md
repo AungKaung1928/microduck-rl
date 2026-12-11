@@ -45,4 +45,4 @@ The trained policies (`runs/ppo_v2.pt`, `runs/policy_v2.onnx`) are tracked, so e
 Upstream code is Apache-2.0; the 3D model files are **Creative Commons
 BY-SA-NC**. `assets/` is therefore gitignored and reproduced by
 `fetch_assets.sh` from pinned commit `53b8971`. Code in this repository is my
-own.
+own, MIT ([LICENSE](LICENSE)).
