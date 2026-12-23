@@ -26,11 +26,16 @@
    "action_rate": -9.863988633783425,
    "joint_vel": -8.411182294827595
   },
-  "pushes_valid": 873,
+  "pushes_valid": 704,
   "pushes_unrecoverable": 627,
-  "recovery_rate": 0.9965635738831615,
-  "recover_p50_s": 0.0,
-  "recover_p90_s": 0.0,
+  "pushes_recovered": 106,
+  "pushes_left": 598,
+  "pushes_came_back": 0,
+  "pushes_first_valid": 473,
+  "pushes_first_recovered": 78,
+  "pushes_cut": 169,
+  "recovery_rate": 0.15056818181818182,
+  "recovery_def": "upright at the end of a full 2 s window",
   "per_seed_return": [
    348.45688465872166,
    337.8432699287798,
@@ -39,11 +44,11 @@
    341.7891612765314
   ],
   "per_seed_recovery": [
-   1.0,
-   0.9940476190476191,
-   1.0,
-   0.9882352941176471,
-   1.0
+   0.19718309859154928,
+   0.15671641791044777,
+   0.15492957746478872,
+   0.10416666666666667,
+   0.14084507042253522
   ],
   "per_seed_upright": [
    0.52484,
@@ -54,7 +59,7 @@
   ],
   "seed_std_upright": 0.022070842303817943,
   "seed_std_return": 5.05852715993971,
-  "seed_std_recovery": 0.005269253038112624
+  "seed_std_recovery": 0.03345598817701269
  },
  "pd": {
   "n_episodes": 500,
@@ -72,9 +77,14 @@
   },
   "pushes_valid": 57,
   "pushes_unrecoverable": 1443,
-  "recovery_rate": 0.8771929824561403,
-  "recover_p50_s": 0.0,
-  "recover_p90_s": 0.0,
+  "pushes_recovered": 0,
+  "pushes_left": 57,
+  "pushes_came_back": 0,
+  "pushes_first_valid": 56,
+  "pushes_first_recovered": 0,
+  "pushes_cut": 0,
+  "recovery_rate": 0.0,
+  "recovery_def": "upright at the end of a full 2 s window",
   "per_seed_return": [
    175.94037367181733,
    175.40003770096038,
@@ -83,11 +93,11 @@
    175.92019377252294
   ],
   "per_seed_recovery": [
-   0.5,
-   0.8666666666666667,
-   0.9166666666666666,
-   1.0,
-   0.9285714285714286
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "per_seed_upright": [
    0.12924000000000002,
@@ -98,8 +108,106 @@
   ],
   "seed_std_upright": 0.00037672270969508147,
   "seed_std_return": 0.2469424065073132,
-  "seed_std_recovery": 0.19723427831950938
+  "seed_std_recovery": 0.0
  },
- "wall_s": 59.42863432299782,
- "date": "2026-10-01 10:23"
+ "learned_zero_push": {
+  "n_episodes": 500,
+  "return_mean": 441.8975734503214,
+  "return_std": 41.26058154206692,
+  "survival_mean": 0.98988,
+  "survival_std": 0.0511023335767946,
+  "upright_mean": 0.9188,
+  "height_p50": 0.11805409897635723,
+  "terms_mean": {
+   "upright": 238.99374771637136,
+   "height": 234.9887729297945,
+   "action_rate": -18.39553095031792,
+   "joint_vel": -13.68941624552654
+  },
+  "pushes_valid": 905,
+  "pushes_unrecoverable": 111,
+  "pushes_recovered": 798,
+  "pushes_left": 107,
+  "pushes_came_back": 0,
+  "pushes_first_valid": 473,
+  "pushes_first_recovered": 420,
+  "pushes_cut": 484,
+  "recovery_rate": 0.881767955801105,
+  "recovery_def": "upright at the end of a full 2 s window",
+  "per_seed_return": [
+   443.0776903917215,
+   439.1998973066914,
+   442.7504845780565,
+   439.2952437296381,
+   445.1645512454996
+  ],
+  "per_seed_recovery": [
+   0.8663101604278075,
+   0.8700564971751412,
+   0.8863636363636364,
+   0.8641304347826086,
+   0.9226519337016574
+  ],
+  "per_seed_upright": [
+   0.92408,
+   0.9051600000000001,
+   0.9227999999999998,
+   0.9079599999999999,
+   0.934
+  ],
+  "seed_std_upright": 0.012025739062527518,
+  "seed_std_return": 2.5905044804266915,
+  "seed_std_recovery": 0.024391152202221756
+ },
+ "pd_zero_push": {
+  "n_episodes": 500,
+  "return_mean": 177.62327215223704,
+  "return_std": 2.1810155197928847,
+  "survival_mean": 0.509136,
+  "survival_std": 0.005784845103002459,
+  "upright_mean": 0.12952000000000005,
+  "height_p50": 0.04027744461876122,
+  "terms_mean": {
+   "upright": 70.61536235218425,
+   "height": 107.26424783191948,
+   "action_rate": 0.0,
+   "joint_vel": -0.2563380318666873
+  },
+  "pushes_valid": 61,
+  "pushes_unrecoverable": 1439,
+  "pushes_recovered": 0,
+  "pushes_left": 61,
+  "pushes_came_back": 0,
+  "pushes_first_valid": 56,
+  "pushes_first_recovered": 0,
+  "pushes_cut": 0,
+  "recovery_rate": 0.0,
+  "recovery_def": "upright at the end of a full 2 s window",
+  "per_seed_return": [
+   177.54335007923154,
+   177.49392185832818,
+   177.60425265264624,
+   177.87295779341707,
+   177.60187837756214
+  ],
+  "per_seed_recovery": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "per_seed_upright": [
+   0.12928000000000003,
+   0.12900000000000003,
+   0.12944000000000006,
+   0.13004000000000004,
+   0.12984
+  ],
+  "seed_std_upright": 0.0004204759208325715,
+  "seed_std_return": 0.14686847062832534,
+  "seed_std_recovery": 0.0
+ },
+ "wall_s": 912.0475165219996,
+ "date": "2026-12-23 21:46"
 }

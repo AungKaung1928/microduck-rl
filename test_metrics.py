@@ -32,30 +32,72 @@ def episode(n, down, pushes, fallen_at=()):
 
 print("\n--- summarise ---")
 check("window is 100 steps at the 50 Hz control rate", W == 100 and env.CONTROL_DT == 0.02)
-# push 10: down 10..14, up at 15 -> recovered after 5 steps (0.10 s)
-# push 50: already down at step 49 -> unrecoverable, out of the denominator
-# push 150: down for W + 1 steps (150..250) -> not recovered in the window
-s = episode(400, [(10, 15), (40, 51), (150, 150 + W + 1)], [10, 50, 150], fallen_at=range(40, 60))
-check("counts", (s["pushes"], s["pushes_unrecoverable"], s["pushes_valid"], s["recovered"]) == (3, 1, 2, 1), s)
+KEYS = ("pushes", "pushes_unrecoverable", "pushes_cut", "pushes_valid", "left", "came_back", "recovered")
+
+
+def counts(s):
+    return tuple(s[k] for k in KEYS)
+
+
+# push 10: down 10..14, upright again and still upright at 110 -> recovered
+# push 150: already down at step 149 -> out of the count
+# push 200: down from 200 to the end of its window -> not recovered
+s = episode(400, [(10, 15), (145, 160), (200, 200 + W + 1)], [10, 150, 200], fallen_at=range(40, 60))
+check("mixed episode counts", counts(s) == (3, 1, 0, 2, 2, 1, 1), s)
 check("recovery = 1 / 2", s["recovery"] == 0.5)
-check("time to recover 0.10 s", np.allclose(s["time_to_recover"], [0.10]), s["time_to_recover"])
 check("survival 1 - 20/400, return = steps", s["survival"] == 0.95 and s["return"] == 400.0)
-# boundary: upright exactly W steps after the push still counts (window is inclusive)
+s = episode(300, [], [20])
+check("never left the band", counts(s) == (1, 0, 0, 1, 0, 0, 1), s)
+s = episode(300, [(30, 60)], [20])
+check("left and came back", counts(s) == (1, 0, 0, 1, 1, 1, 1), s)
+s = episode(300, [(20, 300)], [20])
+check("left at the push and stayed down", counts(s) == (1, 0, 0, 1, 1, 0, 0) and s["recovery"] == 0.0, s)
+s = episode(300, [(21, 300)], [20])
+check("upright only at the push step is not a recovery", counts(s) == (1, 0, 0, 1, 1, 0, 0), s)
+s = episode(300, [(30, 60), (100, 300)], [20])
+check("came back but down again at the window end", counts(s) == (1, 0, 0, 1, 1, 1, 0), s)
 s = episode(300, [(20, 20 + W)], [20])
-check("upright at push + W counts", s["recovered"] == 1 and np.allclose(s["time_to_recover"], [W * 0.02]))
+check("upright at push + W counts", s["recovered"] == 1)
 s = episode(300, [(20, 20 + W + 1)], [20])
-check("upright at push + W + 1 does not", s["recovered"] == 0 and s["recovery"] == 0.0)
+check("upright at push + W + 1 does not", s["recovered"] == 0)
+s = episode(20 + W, [], [20])
+check("window one step short is cut, not counted", counts(s) == (1, 0, 1, 0, 0, 0, 0) and np.isnan(s["recovery"]), s)
+s = episode(20 + W + 1, [], [20])
+check("window that ends on the last step is counted", counts(s) == (1, 0, 0, 1, 0, 0, 1), s)
+s = episode(400, [(210, 400)], [20, 200])
+check("first push counted on its own", (s["first_valid"], s["first_recovered"], s["recovered"]) == (1, 1, 1), s)
 s = episode(100, [], [])
 check("no pushes -> recovery NaN, not 0 or 1", np.isnan(s["recovery"]))
 
 print("\n--- aggregate ---")
-a = episode(400, [(10, 15)], [10])                 # 1 of 1, 0.10 s
-b = episode(400, [(10, 10 + W + 1), (140, 160), (200, 200 + W + 1)], [10, 150, 200])  # 0 of 2 + 1 while down
-g = M.aggregate([a, b])
+a = episode(400, [(10, 15)], [10])                                                     # 1 of 1
+b = episode(400, [(10, 10 + W + 1), (140, 160), (200, 200 + W + 1)], [10, 150, 200])   # 0 of 2, 1 while down
+c = episode(400, [], [350])                                                            # cut
+g = M.aggregate([a, b, c])
 check("recovery pooled over pushes, not averaged over episodes",
-      (g["pushes_valid"], g["pushes_unrecoverable"]) == (3, 1) and np.isclose(g["recovery_rate"], 1 / 3),
-      f'{g["recovery_rate"]} (per-episode mean would be 0.5)')
-check("p50 recover time from recovered pushes only", g["recover_p50_s"] == 0.10)
+      (g["pushes_valid"], g["pushes_unrecoverable"], g["pushes_cut"]) == (3, 1, 1)
+      and np.isclose(g["recovery_rate"], 1 / 3), f'{g["recovery_rate"]} (per-episode mean would be 0.5)')
+check("left / came back / first push pooled", (g["pushes_left"], g["pushes_came_back"], g["pushes_first_valid"],
+      g["pushes_first_recovered"]) == (3, 1, 2, 1), g)
+
+print("\n--- run_episode(zero_push=True) ---")
+
+
+class FakeEnv:
+    """Three steps, one push at step 1; the speed the env would apply is what the reward reports."""
+    def reset(self, seed=None):
+        self.t, self._push_vel = 0, np.array([[0.3, 0.4]])
+        return 0
+
+    def step(self, action):
+        self.t += 1
+        pushed = self.t == 2
+        r = float(np.hypot(*self._push_vel[0])) if pushed else 0.0
+        return 0, r, self.t == 3, {"trunk_height": 0.1, "terms": {}, "fallen": False, "upright_cos": 1.0, "pushed": pushed}
+
+
+on, off = (M.run_episode(FakeEnv(), lambda o: 0, zero_push=z) for z in (False, True))
+check("same schedule, zero speed", np.isclose(on["return"], 0.5) and off["return"] == 0.0 and on["pushes"] == off["pushes"] == 1)
 
 print()
 if FAILED:

@@ -1,5 +1,5 @@
 {
- "nominal_policy": "runs/ppo_v2.pt",
+ "nominal_policy": "runs/ppo_v2_chunk1.pt",
  "dr_policy": "runs/ppo_v2dr.pt",
  "episodes": 100,
  "seeds": [
@@ -24,11 +24,16 @@
     "action_rate": -10.011141085380771,
     "joint_vel": -8.083284591633227
    },
-   "pushes_valid": 801,
+   "pushes_valid": 683,
    "pushes_unrecoverable": 699,
-   "recovery_rate": 0.9950062421972534,
-   "recover_p50_s": 0.0,
-   "recover_p90_s": 0.0,
+   "pushes_recovered": 105,
+   "pushes_left": 578,
+   "pushes_came_back": 0,
+   "pushes_first_valid": 455,
+   "pushes_first_recovered": 71,
+   "pushes_cut": 118,
+   "recovery_rate": 0.15373352855051245,
+   "recovery_def": "upright at the end of a full 2 s window",
    "per_seed_return": [
     336.35546248307145,
     325.3695833370142,
@@ -37,11 +42,11 @@
     334.64301374127683
    ],
    "per_seed_recovery": [
-    0.9939024390243902,
-    0.9936708860759493,
-    0.9938650306748467,
-    1.0,
-    0.9939024390243902
+    0.19310344827586207,
+    0.10294117647058823,
+    0.15441176470588236,
+    0.1889763779527559,
+    0.12949640287769784
    ],
    "per_seed_upright": [
     0.49904,
@@ -52,7 +57,7 @@
    ],
    "seed_std_upright": 0.023422713762499853,
    "seed_std_return": 5.094001711309039,
-   "seed_std_recovery": 0.002758656881682806
+   "seed_std_recovery": 0.03859985954900974
   },
   "nominal/groundcontact_backlash": {
    "n_episodes": 500,
@@ -68,11 +73,16 @@
     "action_rate": -7.938933533936937,
     "joint_vel": -6.685581640313243
    },
-   "pushes_valid": 552,
+   "pushes_valid": 532,
    "pushes_unrecoverable": 948,
-   "recovery_rate": 0.9891304347826086,
-   "recover_p50_s": 0.0,
-   "recover_p90_s": 0.0,
+   "pushes_recovered": 33,
+   "pushes_left": 499,
+   "pushes_came_back": 0,
+   "pushes_first_valid": 388,
+   "pushes_first_recovered": 23,
+   "pushes_cut": 20,
+   "recovery_rate": 0.06203007518796992,
+   "recovery_def": "upright at the end of a full 2 s window",
    "per_seed_return": [
     324.027801229439,
     312.4682487107861,
@@ -81,11 +91,11 @@
     315.66811706881373
    ],
    "per_seed_recovery": [
-    0.9758064516129032,
-    0.9907407407407407,
-    0.9807692307692307,
-    1.0,
-    1.0
+    0.09166666666666666,
+    0.038461538461538464,
+    0.04,
+    0.08411214953271028,
+    0.04950495049504951
    ],
    "per_seed_upright": [
     0.40928000000000003,
@@ -96,7 +106,7 @@
    ],
    "seed_std_upright": 0.018803850669477262,
    "seed_std_return": 4.317546917719071,
-   "seed_std_recovery": 0.011020121327400148
+   "seed_std_recovery": 0.025275578431949122
   },
   "nominal/rollers": {
    "n_episodes": 500,
@@ -112,11 +122,16 @@
     "action_rate": -17.93919772765485,
     "joint_vel": -12.05617404263882
    },
-   "pushes_valid": 1232,
+   "pushes_valid": 848,
    "pushes_unrecoverable": 268,
-   "recovery_rate": 0.9983766233766234,
-   "recover_p50_s": 0.0,
-   "recover_p90_s": 0.0,
+   "pushes_recovered": 453,
+   "pushes_left": 395,
+   "pushes_came_back": 0,
+   "pushes_first_valid": 480,
+   "pushes_first_recovered": 269,
+   "pushes_cut": 384,
+   "recovery_rate": 0.5341981132075472,
+   "recovery_def": "upright at the end of a full 2 s window",
    "per_seed_return": [
     381.9150398266065,
     377.8997872254963,
@@ -125,11 +140,11 @@
     367.48922528378534
    ],
    "per_seed_recovery": [
-    1.0,
-    0.9921875,
-    1.0,
-    1.0,
-    1.0
+    0.5317919075144508,
+    0.5536723163841808,
+    0.6097560975609756,
+    0.4235294117647059,
+    0.5548780487804879
    ],
    "per_seed_upright": [
     0.75576,
@@ -140,7 +155,7 @@
    ],
    "seed_std_upright": 0.03546564986011122,
    "seed_std_return": 11.55941603785247,
-   "seed_std_recovery": 0.0034938562148434213
+   "seed_std_recovery": 0.06849794458136967
   },
   "dr/groundcontact": {
    "n_episodes": 500,
@@ -156,11 +171,16 @@
     "action_rate": -4.867008668005031,
     "joint_vel": -6.091621720563111
    },
-   "pushes_valid": 366,
+   "pushes_valid": 365,
    "pushes_unrecoverable": 1134,
-   "recovery_rate": 0.9781420765027322,
-   "recover_p50_s": 0.0,
-   "recover_p90_s": 0.0,
+   "pushes_recovered": 4,
+   "pushes_left": 361,
+   "pushes_came_back": 0,
+   "pushes_first_valid": 288,
+   "pushes_first_recovered": 3,
+   "pushes_cut": 1,
+   "recovery_rate": 0.010958904109589041,
+   "recovery_def": "upright at the end of a full 2 s window",
    "per_seed_return": [
     321.19228999172213,
     308.51930620489287,
@@ -169,11 +189,11 @@
     308.4556829250548
    ],
    "per_seed_recovery": [
-    0.9459459459459459,
-    0.987012987012987,
-    0.9848484848484849,
-    1.0,
-    0.9746835443037974
+    0.0,
+    0.02631578947368421,
+    0.030303030303030304,
+    0.0,
+    0.0
    ],
    "per_seed_upright": [
     0.2972,
@@ -184,7 +204,7 @@
    ],
    "seed_std_upright": 0.010840642047406595,
    "seed_std_return": 5.699256783102932,
-   "seed_std_recovery": 0.020306131837781113
+   "seed_std_recovery": 0.015569652136351874
   },
   "dr/groundcontact_backlash": {
    "n_episodes": 500,
@@ -202,9 +222,14 @@
    },
    "pushes_valid": 267,
    "pushes_unrecoverable": 1233,
-   "recovery_rate": 0.9662921348314607,
-   "recover_p50_s": 0.0,
-   "recover_p90_s": 0.0,
+   "pushes_recovered": 0,
+   "pushes_left": 267,
+   "pushes_came_back": 0,
+   "pushes_first_valid": 222,
+   "pushes_first_recovered": 0,
+   "pushes_cut": 0,
+   "recovery_rate": 0.0,
+   "recovery_def": "upright at the end of a full 2 s window",
    "per_seed_return": [
     316.3604598567348,
     309.510362280686,
@@ -213,11 +238,11 @@
     313.2795418479539
    ],
    "per_seed_recovery": [
-    0.9629629629629629,
-    0.98,
-    0.9642857142857143,
-    0.9464285714285714,
-    0.9803921568627451
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "per_seed_upright": [
     0.24504,
@@ -228,7 +253,7 @@
    ],
    "seed_std_upright": 0.006998091168311524,
    "seed_std_return": 4.486922027652092,
-   "seed_std_recovery": 0.014098096969743327
+   "seed_std_recovery": 0.0
   },
   "dr/rollers": {
    "n_episodes": 500,
@@ -246,9 +271,14 @@
    },
    "pushes_valid": 58,
    "pushes_unrecoverable": 1442,
-   "recovery_rate": 0.9310344827586207,
-   "recover_p50_s": 0.0,
-   "recover_p90_s": 0.0,
+   "pushes_recovered": 0,
+   "pushes_left": 58,
+   "pushes_came_back": 0,
+   "pushes_first_valid": 55,
+   "pushes_first_recovered": 0,
+   "pushes_cut": 0,
+   "recovery_rate": 0.0,
+   "recovery_def": "upright at the end of a full 2 s window",
    "per_seed_return": [
     149.79691907669257,
     147.23295630736555,
@@ -257,11 +287,11 @@
     148.161597134515
    ],
    "per_seed_recovery": [
-    1.0,
-    0.8571428571428571,
-    0.9375,
-    0.9166666666666666,
-    1.0
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "per_seed_upright": [
     0.12564000000000003,
@@ -272,8 +302,8 @@
    ],
    "seed_std_upright": 0.000811122678760733,
    "seed_std_return": 2.258480957238698,
-   "seed_std_recovery": 0.06039540442188834
+   "seed_std_recovery": 0.0
   }
  },
- "date": "2026-09-23 14:30"
+ "date": "2026-12-23 22:06"
 }

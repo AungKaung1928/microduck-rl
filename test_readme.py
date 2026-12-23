@@ -58,7 +58,7 @@ for line in SHORT.splitlines():
 for n in ("344.8 ± 2.9", "175.8 ± 0.2", "147.3 against 373.6", "0.79 s"):
     check(f"short README number {n}", n in SHORT and n in README, n)
 # the same numbers sit on several lines: pin the headline line itself to the eval JSON
-head = [line for line in SHORT.splitlines() if line.startswith("PPO balance-and-push-recovery policy")]
+head = [line for line in SHORT.splitlines() if line.startswith("PPO balance policy")]
 check("short README headline", len(head) == 1 and f"return {pm(L['return_mean'], L['seed_std_return'])} against the PD "
       f"baseline's {pm(PD['return_mean'], PD['seed_std_return'])} of 500" in head[0], head)
 
@@ -69,24 +69,58 @@ check("short README fall time", f"topples after {fall}." in SHORT, fall)
 check("DETAILS fall + settle times", f"it holds for {fall}, topples, and settles face-down at {settle}." in README
       and f"It holds for **{fall}**, then topples, and settles face-down at {settle}." in README, (fall, settle))
 
-print("step 3, chunk 2 table")
-r = row("PPO v2, 50M steps (`runs/ppo_v2.pt`)")
-check("PPO 50M return", r[0] == pm(L["return_mean"], L["seed_std_return"]), r[0])
-check("PPO 50M survival", r[1] == f"{L['survival_mean']:.2f}", r[1])
-check("PPO 50M upright", r[2] == pm(L["upright_mean"], L["seed_std_upright"], 2), r[2])
-check("PPO 50M recovery", r[3] == pm(L["recovery_rate"], L["seed_std_recovery"], 2), r[3])
-check("PPO 50M pushes on a fallen robot", r[5] == str(L["pushes_unrecoverable"]), r[5])
-r = row("PPO v2, chunk 1 = 25M steps")
-check("PPO 25M return", r[0] == pm(L1["return_mean"], L1["seed_std_return"]), r[0])
-check("PPO 25M survival", r[1] == f"{L1['survival_mean']:.2f}", r[1])
-check("PPO 25M pushes on a fallen robot", r[5] == str(L1["pushes_unrecoverable"]), r[5])
-# the PD label also starts a row of the summary table at the top: take the 7-column one
-r = [l for l in README.splitlines() if l.startswith("| PD hold-pose, reward v2 |") and l.count("|") == 8][0]
-cells = [c.strip() for c in r.strip().strip("|").split("|")][1:]
-check("PD return", cells[0] == pm(PD["return_mean"], PD["seed_std_return"]), cells[0])
-check("PD survival", cells[1] == f"{PD['survival_mean']:.2f}", cells[1])
-check("PD recovery", cells[3] == pm(PD["recovery_rate"], PD["seed_std_recovery"], 2), cells[3])
-check("PD pushes on a fallen robot", cells[5] == str(PD["pushes_unrecoverable"]), cells[5])
+print("step 3 tables: PPO at 25M and 50M, seeds 1 and 2, PD (corrected push metric)")
+ES1, ES2 = load("eval_v2_s1_groundcontact.json"), load("eval_v2_s2_groundcontact.json")
+
+
+def held(x):
+    return f"{x['pushes_recovered']} of {x['pushes_valid']}"
+
+
+def pct(x):
+    return f"{100 * x['recovery_rate']:.0f} %"
+
+
+def table_row(name, x):
+    return (f"| {name} | {pm(x['return_mean'], x['seed_std_return'])} | {x['survival_mean']:.2f} | "
+            f"{pm(x['upright_mean'], x['seed_std_upright'], 2)} | {held(x)} ({pct(x)}) | "
+            f"{x['pushes_left']} / {x['pushes_came_back']} | {x['pushes_unrecoverable']} | {x['pushes_cut']} |")
+
+
+for name, x, n in (("PPO v2, 50M steps (`runs/ppo_v2.pt`)", L, 1),
+                   ("PPO v2 seed 1, 50M steps (`runs/ppo_v2_s1.pt`)", ES1["learned"], 1),
+                   ("PPO v2 seed 2, 50M steps (`runs/ppo_v2_s2.pt`)", ES2["learned"], 1),
+                   ("PPO v2, chunk 1 = 25M steps", L1, 1),
+                   ("PPO v2, chunk 1 = 25M of 50M steps (`runs/ppo_v2_chunk1.pt`)", L1, 1),
+                   ("PD hold-pose, reward v2", PD, 2)):
+    want = table_row(name, x)
+    check(f"table row {name}", README.splitlines().count(want) == n, want)
+
+print("push metric: definition, counts, control")
+gap = load("gap.json")["cells"]
+sides = [e[k] for e in (ev, ev1, ES1, ES2) for k in ("learned", "pd", "learned_zero_push", "pd_zero_push")] + list(gap.values())
+check("every eval and gap cell uses the end-of-window rule",
+      all(x["recovery_def"] == "upright at the end of a full 2 s window" for x in sides))
+check("held + fallen-robot + cut pushes add up to 1,500 per cell",
+      all(x["pushes_valid"] + x["pushes_unrecoverable"] + x["pushes_cut"] == 1500 for x in sides))
+check("no policy came back in any window", all(x["pushes_came_back"] == 0 for x in sides))
+P3 = [L, ES1["learned"], ES2["learned"]]
+want = (f"| Upright 2 s after a push, PPO seeds 0 / 1 / 2 | pushes held | {' / '.join(pct(x) for x in P3)} | "
+        f"{' / '.join(held(x) for x in P3)}; PD {held(PD)}; none came back after leaving the upright band |")
+check("push row, README and DETAILS", want in SHORT.splitlines() and want in README.splitlines(), want)
+for name, e, k in (("PPO v2, seed 0", ev, "learned"), ("PPO v2, seed 1", ES1, "learned"),
+                   ("PPO v2, seed 2", ES2, "learned"), ("PD hold-pose", ev, "pd")):
+    x, z = e[k], e[k + "_zero_push"]
+    want = (f"| {name} | {x['pushes_first_recovered']} of {x['pushes_first_valid']} | "
+            f"{z['pushes_first_recovered']} of {z['pushes_first_valid']} | {x['upright_mean']:.2f} | {z['upright_mean']:.2f} |")
+    check(f"zero-push row {name}", want in README.splitlines() and x["pushes_first_valid"] == z["pushes_first_valid"], want)
+want = f"still upright 2 s after {held(L)} pushes that hit it standing ({pct(L)}; PD {held(PD)}); after {L['pushes_left']} it left the upright band"
+check("key point", want in README, want)
+flat = " ".join(README.split())
+r = lambda c: f"{held(gap[c])} ({pct(gap[c])})"
+want = (f"policy: {r('nominal/groundcontact')} on `groundcontact`, {r('nominal/groundcontact_backlash')} on backlash, "
+        f"{r('nominal/rollers')} on `rollers`. DR policy: {r('dr/groundcontact')}, {r('dr/groundcontact_backlash')} and {r('dr/rollers')}.")
+check("pushes held per gap cell", want in flat, want)
 
 print("per-seed gains sentence")
 gains = [a - b for a, b in zip(L["per_seed_return"], L1["per_seed_return"])]

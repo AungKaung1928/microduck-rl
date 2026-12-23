@@ -1,5 +1,5 @@
 {
- "policy": "runs/ppo_v2.pt",
+ "policy": "runs/ppo_v2_chunk1.pt",
  "variant": "groundcontact",
  "reward": "v2",
  "trained_on": "groundcontact",
@@ -18,11 +18,24 @@
   "return_std": 54.60925058550099,
   "survival_mean": 0.743184,
   "survival_std": 0.2739982705209962,
-  "pushes_valid": 801,
+  "upright_mean": 0.4714880000000001,
+  "height_p50": 0.058256716907302254,
+  "terms_mean": {
+   "upright": 183.44480325027948,
+   "height": 167.22951528076482,
+   "action_rate": -10.011141085380771,
+   "joint_vel": -8.083284591633227
+  },
+  "pushes_valid": 683,
   "pushes_unrecoverable": 699,
-  "recovery_rate": 0.9950062421972534,
-  "recover_p50_s": 0.0,
-  "recover_p90_s": 0.0,
+  "pushes_recovered": 105,
+  "pushes_left": 578,
+  "pushes_came_back": 0,
+  "pushes_first_valid": 455,
+  "pushes_first_recovered": 71,
+  "pushes_cut": 118,
+  "recovery_rate": 0.15373352855051245,
+  "recovery_def": "upright at the end of a full 2 s window",
   "per_seed_return": [
    336.35546248307145,
    325.3695833370142,
@@ -31,14 +44,22 @@
    334.64301374127683
   ],
   "per_seed_recovery": [
-   0.9939024390243902,
-   0.9936708860759493,
-   0.9938650306748467,
-   1.0,
-   0.9939024390243902
+   0.19310344827586207,
+   0.10294117647058823,
+   0.15441176470588236,
+   0.1889763779527559,
+   0.12949640287769784
   ],
+  "per_seed_upright": [
+   0.49904,
+   0.43939999999999996,
+   0.48603999999999997,
+   0.458,
+   0.47495999999999994
+  ],
+  "seed_std_upright": 0.023422713762499853,
   "seed_std_return": 5.094001711309039,
-  "seed_std_recovery": 0.002758656881682806
+  "seed_std_recovery": 0.03859985954900974
  },
  "pd": {
   "n_episodes": 500,
@@ -46,11 +67,24 @@
   "return_std": 3.6025303878583,
   "survival_mean": 0.465424,
   "survival_std": 0.042476684916822854,
+  "upright_mean": 0.12947200000000003,
+  "height_p50": 0.03901638921621125,
+  "terms_mean": {
+   "upright": 70.311828286059,
+   "height": 105.81414302554117,
+   "action_rate": 0.0,
+   "joint_vel": -0.28949271107893126
+  },
   "pushes_valid": 57,
   "pushes_unrecoverable": 1443,
-  "recovery_rate": 0.8771929824561403,
-  "recover_p50_s": 0.0,
-  "recover_p90_s": 0.0,
+  "pushes_recovered": 0,
+  "pushes_left": 57,
+  "pushes_came_back": 0,
+  "pushes_first_valid": 56,
+  "pushes_first_recovered": 0,
+  "pushes_cut": 0,
+  "recovery_rate": 0.0,
+  "recovery_def": "upright at the end of a full 2 s window",
   "per_seed_return": [
    175.94037367181733,
    175.40003770096038,
@@ -59,15 +93,121 @@
    175.92019377252294
   ],
   "per_seed_recovery": [
-   0.5,
-   0.8666666666666667,
-   0.9166666666666666,
-   1.0,
-   0.9285714285714286
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
   ],
+  "per_seed_upright": [
+   0.12924000000000002,
+   0.12912,
+   0.12924000000000005,
+   0.12992000000000004,
+   0.12984000000000004
+  ],
+  "seed_std_upright": 0.00037672270969508147,
   "seed_std_return": 0.2469424065073132,
-  "seed_std_recovery": 0.19723427831950938
+  "seed_std_recovery": 0.0
  },
- "wall_s": 70.42326376299934,
- "date": "2026-09-23 00:05"
+ "learned_zero_push": {
+  "n_episodes": 500,
+  "return_mean": 408.73159349295963,
+  "return_std": 56.38973112942643,
+  "survival_mean": 0.8627279999999999,
+  "survival_std": 0.20459353617866863,
+  "upright_mean": 0.7942480000000001,
+  "height_p50": 0.11505618014545832,
+  "terms_mean": {
+   "upright": 226.24340296263827,
+   "height": 211.18646380078422,
+   "action_rate": -16.851186756625857,
+   "joint_vel": -11.847086513836999
+  },
+  "pushes_valid": 856,
+  "pushes_unrecoverable": 293,
+  "pushes_recovered": 596,
+  "pushes_left": 260,
+  "pushes_came_back": 0,
+  "pushes_first_valid": 455,
+  "pushes_first_recovered": 329,
+  "pushes_cut": 351,
+  "recovery_rate": 0.6962616822429907,
+  "recovery_def": "upright at the end of a full 2 s window",
+  "per_seed_return": [
+   413.26115581157455,
+   410.8201857779077,
+   400.23557607735427,
+   409.03058812391544,
+   410.3104616740464
+  ],
+  "per_seed_recovery": [
+   0.7318435754189944,
+   0.7183908045977011,
+   0.6121212121212121,
+   0.7218934911242604,
+   0.6923076923076923
+  ],
+  "per_seed_upright": [
+   0.8130800000000002,
+   0.8051200000000001,
+   0.7545999999999999,
+   0.7978399999999999,
+   0.8006000000000002
+  ],
+  "seed_std_upright": 0.02290228634874702,
+  "seed_std_return": 4.991084225391789,
+  "seed_std_recovery": 0.04874293780940433
+ },
+ "pd_zero_push": {
+  "n_episodes": 500,
+  "return_mean": 177.62327215223704,
+  "return_std": 2.1810155197928847,
+  "survival_mean": 0.509136,
+  "survival_std": 0.005784845103002459,
+  "upright_mean": 0.12952000000000005,
+  "height_p50": 0.04027744461876122,
+  "terms_mean": {
+   "upright": 70.61536235218425,
+   "height": 107.26424783191948,
+   "action_rate": 0.0,
+   "joint_vel": -0.2563380318666873
+  },
+  "pushes_valid": 61,
+  "pushes_unrecoverable": 1439,
+  "pushes_recovered": 0,
+  "pushes_left": 61,
+  "pushes_came_back": 0,
+  "pushes_first_valid": 56,
+  "pushes_first_recovered": 0,
+  "pushes_cut": 0,
+  "recovery_rate": 0.0,
+  "recovery_def": "upright at the end of a full 2 s window",
+  "per_seed_return": [
+   177.54335007923154,
+   177.49392185832818,
+   177.60425265264624,
+   177.87295779341707,
+   177.60187837756214
+  ],
+  "per_seed_recovery": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "per_seed_upright": [
+   0.12928000000000003,
+   0.12900000000000003,
+   0.12944000000000006,
+   0.13004000000000004,
+   0.12984
+  ],
+  "seed_std_upright": 0.0004204759208325715,
+  "seed_std_return": 0.14686847062832534,
+  "seed_std_recovery": 0.0
+ },
+ "wall_s": 461.88442624800064,
+ "date": "2026-12-23 22:06"
 }

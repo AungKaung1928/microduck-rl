@@ -139,8 +139,7 @@ print(f"\n{sys.argv[1]}: {r['global_step']:,} steps, {r['updates']} updates, "
       f"rate {r['rate_mean']:,.0f} env-steps/s, finished={r['finished']}")
 if r["evals"]:
     e = r["evals"][-1]
-    print(f"  last eval: return {e['return_mean']:.1f}, survival {e['survival_mean']:.2f}, "
-          f"recovery {e['recovery_rate']:.2f}")
+    print(f"  last eval: return {e['return_mean']:.1f}, survival {e['survival_mean']:.2f}")
 PY
 done
 exit 0

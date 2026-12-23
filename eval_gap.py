@@ -7,8 +7,8 @@ Runs eval_policy.run for each (policy, variant) cell -- 100 episodes x 5
 seeds each, the same seeds in every cell -- and prints the gap: return and
 upright fraction on the held-out variant minus the same on the training
 variant, per policy. The difference between the two gaps is the number domain
-randomisation is worth here. Recovery is printed too but carries almost no
-information (step 3). Survival is height-only, so a policy braced on its side
+randomisation is worth here. Recovery (upright 2 s after a push, metrics.py)
+is printed too. Survival is height-only, so a policy braced on its side
 scores well on it; upright fraction and median trunk height are what say
 whether the robot is standing. Writes runs/gap.json.
 """
