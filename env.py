@@ -352,7 +352,7 @@ class MicroduckEnv:
         mujoco.mj_forward(self.model, self.data)
 
         terms = self._reward_terms(action)
-        reward = float(sum(terms.values()))
+        reward = float(np.cumsum(list(terms.values()))[-1])   # plain left-to-right sum; sum() rounds differently from Python 3.12 on
         self._prev_action = action
         self._t += 1
         done = self._t >= self.episode_steps
