@@ -1049,6 +1049,17 @@ held-out variants rest on the floor and keep the 14-actuator order.
 | initial-state noise | 0.02 – 0.3 rad | this is what makes step 2's reset-clamp fix live |
 | sensor noise | gyro 0.005 rad/s, quaternion 0.001 | `model.sensor_noise`, applied by the env (see step 3) |
 
+Two limits of these draws, found in a review on 2026-12-31. Only the training
+of the DR policy used them; every evaluation runs without randomisation.
+
+- **Floor friction draws below 1.0 change nothing.** For a contact MuJoCo takes
+  the larger sliding friction of the two geoms, and the feet stay at 1.0. The
+  range that acts on the feet is therefore 1.0 – 1.2, not 0.6 – 1.2.
+- **`mj_setConst` is not called after `apply`.** Values that MuJoCo derives from
+  mass and armature when the model is loaded (for example `body_invweight0` and
+  `dof_invweight0`, used for contact and joint softness) stay at the nominal
+  robot. The effect on the trained policy is not known without a new run.
+
 Nominal values are captured once; `apply` is always relative to the vendored
 model and `restore` puts every array back bit for bit (`test_dr.py`).
 
@@ -1111,8 +1122,9 @@ What randomisation bought, read off the gaps:
   *better* on rollers than on its own model (+41 return, +0.26 upright), so for a
   policy that actually stands, `rollers` is not a harder physics model at all.
   Why the brace fails there is a hypothesis, not a measurement. Floor friction
-  was randomised at 0.6–1.2x, and a crouch held up by foot friction has nothing
-  to push against on free-rolling contacts.
+  was randomised at 0.6–1.2x (in effect 1.0–1.2x at the feet, see the limits
+  above), and a crouch held up by foot friction has nothing to push against on
+  free-rolling contacts.
 - **Net:** on this robot, under reward v2, at 25M steps and one seed, domain
   randomisation made the policy worse. It is more robust to backlash, much less
   robust to rollers, and less upright everywhere. That is the answer to the
