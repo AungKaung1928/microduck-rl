@@ -15,7 +15,7 @@ The baseline: the shipped PD controller holding the stand pose topples after 0.7
 | DR 25M → `rollers` | return / upright gap | −164.9 / −0.15 | held-out physics, 147.3 ± 2.3 |
 | ONNX Runtime | p50 / p99 latency | 0.010 / 0.033 ms | 1 intra-op thread, batch 1; torch eager 0.026 / 0.128 ms |
 
-Domain randomisation made the policy worse (147.3 against 373.6 on `rollers`); getting up after a fall is not demonstrated.
+Domain randomisation made the policy worse (147.3 against 373.6 on `rollers`) with one training seed each and 25M of the 50M steps, so this is no general result; getting up after a fall is not demonstrated.
 
 Correction 2026-12-23: this page called it a push-recovery policy and gave a recovery rate of 0.88 for PD (0.99 for PPO in the details). That number counted a push as recovered if the robot was still upright at the moment of the push, even if it fell right after. Return, survival and upright fraction are unchanged.
 
