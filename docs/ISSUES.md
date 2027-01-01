@@ -1,49 +1,27 @@
 # Issues to open on GitHub
 
-One block per issue: title, then body. These are the known open ends at the
-point where steps 3-5 are written but not yet run, so the tracker says what
-is and is not done rather than the README having to.
+One block per issue: title, then body. This list was written on 2026-09-22, before steps 3 to 5 were run.
+Done since then, with the results in [DETAILS.md](DETAILS.md):
+
+- the v2 `joint_vel` weight, set from the measured share: −4.2e-2
+- the v2 PD baseline: 175.2 ± 3.1 over 20 seeds
+- step 3: 50M steps under reward v2, three training seeds
+- step 4: the domain randomisation run and the gap table, first of two chunks (25M steps)
+
+Open:
 
 ---
 
-**Set the v2 `joint_vel` weight from the measured share**
+**Step 4: the second chunk of the domain randomisation run**
 
-`REWARD_V2["joint_vel"] = -2e-3` is a placeholder (10x v1). `baseline.py
---reward v2` prints the term's share of the random-action return and the
-factor that would put it at ~5%. Set it, rerun the baseline, update the
-README table in the same commit. Changing it re-baselines everything trained
-so far.
+The DR policy has 25M steps, so every step 4 comparison uses the chunk-1 policy of step 3. The second 25M steps,
+and more than one training seed, were not run.
 
 ---
 
-**Measure the v2 PD baseline**
+**Action-scale sweep (0.2 / 0.35 / 0.5)**
 
-The v1 baseline is 108.7 ± 2.9 over 20 seeds. The v2 number is
-`TODO(measure)`: `python baseline.py --seeds 20 --reward v2` writes
-`runs/baseline_v2.json`. Until then nothing trained under v2 has a stated
-number to beat.
-
----
-
-**Step 3 training run, 50M steps, reward v2**
-
-`OMP_NUM_THREADS=1 nice -n 10 python ppo.py --total-steps 50000000
---chunk-steps 25000000 --tag v2 --reward v2`, two chunks of about 1 h at the
-measured ~13,300 env-steps/s. Then `eval_policy.py runs/ppo_v2.pt`. Fill the
-step-3 table. Report the action-scale sweep (0.2 / 0.35 / 0.5) the README
-promised, or drop the promise.
-
----
-
-**Step 4: DR run and the gap table**
-
-Same budget with `--dr`, tag `v2dr`. Then `eval_gap.py --nominal
-runs/ppo_v2.pt --dr runs/ppo_v2dr.pt` on `groundcontact`,
-`groundcontact_backlash` and `rollers`. The README's step-2 plan named
-`walk_backlash` as the held-out model; it cannot be, because only its feet
-collide with the floor and a fallen robot sinks through the world. The
-switch to `groundcontact_backlash` is in the README, and this issue tracks
-the measurement.
+Not run. `ppo.py --action-scale` exists; every result uses 0.35.
 
 ---
 
@@ -60,7 +38,8 @@ unit.
 
 **Walking gait is out of scope**
 
-400M steps is 8.4 h in five chunks at the measured rate. Stand-and-recover is
+400M steps is about 25 to 30 h at the mean rate of the three step 3 runs
+(3,700 to 4,512 env-steps/s). Stand-and-recover is
 the deliverable; the gait stays out unless the recover result lands with
 budget to spare. This issue exists so nobody reads "steps 3-5 done" as
 "walks".

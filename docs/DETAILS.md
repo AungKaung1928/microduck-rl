@@ -28,7 +28,7 @@ The baseline the policy has to beat. The shipped PD controller holding the STAND
 | PD hold-pose, reward v2 | return (of 500) | 175.8 ± 0.2 | `groundcontact`, 100 episodes × 5 seeds, pushes 0.15–0.45 m/s |
 | PPO v2, 25M steps (chunk 1) | return | 332.6 ± 5.1 | same seeds; survival 0.74, upright 0.47 ± 0.02 |
 | PPO v2, 50M steps (`--target-kl 0.02` in chunk 2) | return | 344.8 ± 2.9 | same seeds; survival 0.73, upright 0.50 ± 0.01, median trunk 5.9 cm |
-| PPO v2 seeds 1, 2 (via mujoco-vecenv-cpp) | return | 357.3 ± 7.6 / 342.2 ± 5.1 | same protocol; 3-seed mean 348.1 ± 8.1, survival 0.87 ± 0.14 |
+| PPO v2 seeds 1, 2 (same Python env) | return | 357.3 ± 7.6 / 342.2 ± 5.1 | same protocol; 3-seed mean 348.1 ± 8.1, survival 0.87 ± 0.14 |
 | Upright 2 s after a push, PPO seeds 0 / 1 / 2 | pushes held | 17 % / 17 % / 15 % | 124 of 713 / 125 of 723 / 106 of 704; PD 0 of 57; none came back after leaving the upright band |
 | nominal 25M → `groundcontact_backlash` | return / upright gap | −15.2 / −0.09 | held-out physics, survival 0.74 → 0.56 |
 | nominal 25M → `rollers` | return / upright gap | +41.1 / +0.26 | held-out physics, 373.6 ± 11.6 |
@@ -78,7 +78,7 @@ below, because the difference between them is the useful part.
   anyway.
 - **In:** domain randomisation over the four measured actuator classes,
   evaluated on `walk_backlash` as held-out physics.
-- **In, was previously deferred:** a walking gait, 400M steps. **8.4 h,
+- **In at this point, never run, now out of scope:** a walking gait, 400M steps. **8.4 h,
   five chunks** of ≤2 h, against the 36 h that had put it out of reach. The
   estimate moved four times while the scope conclusion never did, which is the
   only reason the moving was tolerable.
@@ -157,9 +157,9 @@ below, because the difference between them is the useful part.
   `/proc/<pid>/stat` twice a fraction of a second apart and reports the rate
   *now*, in percent of one core, warning only above 20% of a core. The
   certified sweep raised no warning under the corrected check.
-- Every policy here comes from one training seed, except step 3's final run:
-  [mujoco-vecenv-cpp](https://github.com/AungKaung1928/mujoco-vecenv-cpp) repeated
-  it on seeds 1 and 2 (`runs/ppo_v2_s1.pt`, `runs/ppo_v2_s2.pt`, same protocol in
+- Every policy here comes from one training seed, except step 3's final run. It was
+  repeated on this repo's Python env with seeds 1 and 2, for the comparison in
+  [mujoco-vecenv-cpp](https://github.com/AungKaung1928/mujoco-vecenv-cpp) (`runs/ppo_v2_s1.pt`, `runs/ppo_v2_s2.pt`, same protocol in
   12.5M-step invocations). They score 357.3 ± 7.6 and 342.2 ± 5.1 with survival
   0.999 and 0.895, so the 0.73 survival above is the low draw of three
   (mean 348.1 ± 8.1, survival 0.87 ± 0.14). Step 3 ran its full 50M steps;
