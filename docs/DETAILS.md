@@ -133,7 +133,7 @@ below, because the difference between them is the useful part.
   wrong too — a safety factor applied to a number that already contains it is
   not caution, it is an error.
 - The 0.79 s fall time is one deterministic rollout from one keyframe. It is a
-  baseline to beat, not a distribution. The 108.9 ± 2.8 return is the
+  baseline to beat, not a distribution. The 108.7 ± 2.9 return is the
   distributional version of it, over 20 seeds, and that is the number step 3
   should be compared against.
 - The reward weights are chosen, not tuned, and now also measured. They are a

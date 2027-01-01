@@ -145,6 +145,8 @@ check("seeds 1, 2 sentence", want in text and surv[0] == min(surv), want)
 print("reward decision: baselines and term shares")
 b1, b2 = load("baseline.json"), load("baseline_v2.json")
 check("v1 PD baseline 108.7 ± 2.9", f"**{pm(b1['return_mean'], b1['return_std'])}**" in README)
+check("v1 PD baseline, limits of steps 1 and 2",
+      f"The {pm(b1['return_mean'], b1['return_std'])} return is the distributional version" in " ".join(README.split()))
 check("v2 PD baseline 175.2 ± 3.1", f"{pm(b2['return_mean'], b2['return_std'])} of 500" in README)
 jv_rand = -b2["term_sums_random"]["joint_vel"] / b2["random_return"] * 100
 jv_pd = -b2["term_sums"]["joint_vel"] / b2["return_mean"] * 100
